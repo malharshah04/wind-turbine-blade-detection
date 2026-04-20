@@ -1,0 +1,13 @@
+train: ../train/images
+val: ../valid/images
+test: ../test/images
+
+nc: 1
+names: ['wind-turbine-blades']
+
+roboflow:
+  workspace: bachelor-project-tbg9g
+  project: wind-turbine-blades-qjptd
+  version: 2
+  license: CC BY 4.0
+  url: https://universe.roboflow.com/bachelor-project-tbg9g/wind-turbine-blades-qjptd/dataset/2
