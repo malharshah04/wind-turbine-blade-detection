@@ -1,152 +1,59 @@
-# 🔥 Heatwave Drone Dataset – Thermal Monitoring & Analysis
+# Wind Turbine Blade Detection from Drone Video
 
-## 📖 Overview
+Finds wind turbine blades in drone video with a trained YOLO model, then works out the angle of each blade. The repository also holds the CAD drawing of the drone frame.
 
-The **Heatwave Drone Dataset** is a curated dataset designed for detecting, analyzing, and monitoring heatwave conditions using drone-captured data. It supports research and development in **environmental monitoring, climate analysis, and AI-based heat detection systems**.
+## How it works
 
-This dataset can be used to train machine learning and computer vision models for identifying **high-temperature zones, urban heat islands, and environmental risks**.
-
----
-
-## 🎯 Objective
-
-* Detect heatwave-prone areas using aerial data
-* Enable AI-based temperature anomaly detection
-* Support smart city and environmental monitoring systems
-* Assist in disaster prevention and climate research
-
----
-
-## 📂 Dataset Contents
-
-The dataset includes:
-
-* 🌡️ **Thermal Images** – Captured using drone-mounted thermal cameras
-* 🛰️ **RGB Images** – Standard aerial visuals for reference
-* 📍 **Geolocation Data** – Latitude/Longitude coordinates
-* 🕒 **Timestamp Data** – Time of capture
-* 📊 **Temperature Labels** – Annotated heat intensity values
-
----
-
-## 🗂️ Directory Structure
-
-```bash id="d92jsl"
-heatwave-drone-dataset/
-│── thermal_images/
-│── rgb_images/
-│── annotations/
-│── metadata/
-│── labels.csv
-│── README.md
+```mermaid
+flowchart LR
+    V[Drone video] --> F[Resize each frame]
+    F --> Y[YOLO model best.pt]
+    Y --> B[Box around each blade]
+    B --> E[Find edges and lines]
+    E --> A[Blade angle]
+    A --> S[Show box, angle and FPS]
 ```
 
----
+## Libraries
 
-## 🧾 Data Format
+Listed in `requirements.txt`:
 
-### 📌 Thermal Images
+| Library | Used for |
+| :-- | :-- |
+| ultralytics | Running the YOLO model |
+| opencv-python | Reading video and finding lines |
+| numpy | Calculations |
+| PyYAML | Reading the class names |
 
-* Format: `.jpg` / `.png`
-* Contains heat intensity visualization
+## Start the project
 
-### 📌 Labels File (`labels.csv`)
+You need Python 3.9 or newer.
 
-| Image Name | Temperature | Heat Level | Latitude | Longitude | Timestamp |
-| ---------- | ----------- | ---------- | -------- | --------- | --------- |
-
-### 📌 Heat Levels
-
-* Low
-* Moderate
-* High
-* Extreme
-
----
-
-## 🛠️ Applications
-
-* 🌆 Urban Heat Island Detection
-* 🚨 Heatwave Early Warning Systems
-* 🌍 Climate Change Analysis
-* 🤖 AI Model Training (YOLO, CNN, etc.)
-* 🚁 Smart Drone Surveillance
-
----
-
-## ⚙️ How to Use
-
-### 1. Load Dataset
-
-```python id="3k2nso"
-import pandas as pd
-
-data = pd.read_csv('labels.csv')
-print(data.head())
+```bash
+git clone https://github.com/malharshah04/drone-sbmp.git
+cd drone-sbmp
+pip install -r requirements.txt
+python malhar/main.py
 ```
 
-### 2. Train Model (Example - CNN)
+A window opens with the detections. Press `q` to close it. To use your own video, replace `malhar/video.mp4`. There is no database to set up.
 
-```python id="93ksl2"
-# Load images and labels
-# Preprocess data
-# Train model using TensorFlow / PyTorch
+## Project structure
+
+```
+malhar/main.py            Detection program
+malhar/best.pt            Trained model used by the program
+malhar/windmill/best.pt   A second trained model
+malhar/data.yaml          Class name and dataset details
+malhar/video.mp4          Sample video
+frame1.dwg                Drone frame drawing (AutoCAD)
+video1.mp4                Project video
 ```
 
----
+## Credits
 
-## 📊 Recommended Models
-
-* YOLOv8 (Object Detection)
-* CNN (Image Classification)
-* ResNet / EfficientNet
-* Thermal Image Segmentation Models
+The model was trained on the [wind turbine blades dataset](https://universe.roboflow.com/bachelor-project-tbg9g/wind-turbine-blades-qjptd/dataset/2) from Roboflow Universe, licensed CC BY 4.0.
 
 ---
 
-## ⚠️ Notes
-
-* Ensure proper preprocessing for thermal images
-* Normalize temperature values before training
-* Dataset may require augmentation for better accuracy
-
----
-
-## 🚀 Future Scope
-
-* Integration with real-time drone feeds
-* AI-based heat prediction system
-* Smart city dashboard integration
-* Multi-sensor fusion (thermal + humidity + pollution)
-
----
-
-## 👨‍💻 Project Use Case
-
-This dataset is part of a **Heatwave Drone System**, where drones monitor environmental temperature and identify high-risk zones for proactive action.
-
----
-
-## 📜 License
-
-This dataset is intended for:
-
-* Educational use
-* Research purposes
-* Non-commercial applications
-
----
-
-## 🤝 Contribution
-
-Contributions are welcome!
-
-* Add more annotated data
-* Improve labeling accuracy
-* Enhance metadata
-
----
-
-## ⭐ Acknowledgment
-
-Developed for advancing **AI-driven environmental monitoring and smart city solutions**.
+<p align="center">Made with love ❤️ by <a href="https://github.com/malharshah04">Malhar Shah</a></p>

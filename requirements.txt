@@ -1,0 +1,4 @@
+ultralytics
+opencv-python>=4.8,<5
+numpy
+PyYAML

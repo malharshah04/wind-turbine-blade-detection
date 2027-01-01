@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# YOLO output and base weights, which download themselves
+runs/
+yolo*.pt
+
+# CAD backups
+*.bak
+*.dwl
+*.dwl2
+
+.DS_Store
+Thumbs.db
