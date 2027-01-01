@@ -30,8 +30,8 @@ Listed in `requirements.txt`:
 You need Python 3.9 or newer.
 
 ```bash
-git clone https://github.com/malharshah04/drone-sbmp.git
-cd drone-sbmp
+git clone https://github.com/malharshah04/wind-turbine-blade-detection.git
+cd wind-turbine-blade-detection
 pip install -r requirements.txt
 python malhar/main.py
 ```
